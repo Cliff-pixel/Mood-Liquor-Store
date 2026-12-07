@@ -21,7 +21,14 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>(() => {
     const saved = localStorage.getItem('velvet_products');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* fallback */ }
+      try {
+        const parsed: Product[] = JSON.parse(saved);
+        // Fix any cached /public/ image paths
+        return parsed.map(p => ({
+          ...p,
+          image: p.image.replace('/public/assets/', '/assets/')
+        }));
+      } catch (e) { /* fallback */ }
     }
     return INITIAL_PRODUCTS;
   });
