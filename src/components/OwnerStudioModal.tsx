@@ -14,20 +14,20 @@ interface OwnerStudioModalProps {
 }
 
 const sampleAssets = [
-  { name: 'Glenfiddich 15', path: '/public/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg' },
-  { name: 'John Barr', path: '/public/assets/aistudio/IMG-20261207-WA0036_1562dafd.jpg' },
-  { name: 'Glenfiddich 18', path: '/public/assets/aistudio/IMG-20261207-WA0044_7a1cc485.jpg' },
-  { name: "Grant's Reserve", path: '/public/assets/aistudio/IMG-20261207-WA0029_31f89ddd.jpg' },
-  { name: 'Black & White', path: '/public/assets/aistudio/IMG-20261207-WA0091_7a0e2d8a.jpg' },
-  { name: 'Moët Assortment', path: '/public/assets/aistudio/IMG-20261207-WA0013_0ae1d8ae.jpg' },
-  { name: 'Cognac Cellar', path: '/public/assets/aistudio/IMG-20261207-WA0030_03de36b8.jpg' },
-  { name: '4th Street Wine', path: '/public/assets/aistudio/IMG-20261207-WA0020_78527e12.jpg' },
-  { name: 'Don Julio Range', path: '/public/assets/aistudio/IMG-20261207-WA0019_a0722f5c.jpg' },
-  { name: 'Four Cousins', path: '/public/assets/aistudio/IMG-20261207-WA0027_99f984ff.jpg' },
-  { name: 'Tanqueray Rangpur', path: '/public/assets/aistudio/IMG-20261207-WA0018_2f03b037.jpg' },
-  { name: 'Belaire Rosé', path: '/public/assets/aistudio/IMG-20261207-WA0014_1677310b.jpg' },
-  { name: 'Don Julio 1942', path: '/public/assets/aistudio/IMG-20261207-WA0010_2c99538d.jpg' },
-  { name: "Hendrick's Gin", path: '/public/assets/aistudio/IMG-20261207-WA0007_c8ba4710.jpg' },
+  { name: 'Glenfiddich 15', path: '/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg' },
+  { name: 'John Barr', path: '/assets/aistudio/IMG-20261207-WA0036_1562dafd.jpg' },
+  { name: 'Glenfiddich 18', path: '/assets/aistudio/IMG-20261207-WA0044_7a1cc485.jpg' },
+  { name: "Grant's Reserve", path: '/assets/aistudio/IMG-20261207-WA0029_31f89ddd.jpg' },
+  { name: 'Black & White', path: '/assets/aistudio/IMG-20261207-WA0091_7a0e2d8a.jpg' },
+  { name: 'Moët Assortment', path: '/assets/aistudio/IMG-20261207-WA0013_0ae1d8ae.jpg' },
+  { name: 'Cognac Cellar', path: '/assets/aistudio/IMG-20261207-WA0030_03de36b8.jpg' },
+  { name: '4th Street Wine', path: '/assets/aistudio/IMG-20261207-WA0020_78527e12.jpg' },
+  { name: 'Don Julio Range', path: '/assets/aistudio/IMG-20261207-WA0019_a0722f5c.jpg' },
+  { name: 'Four Cousins', path: '/assets/aistudio/IMG-20261207-WA0027_99f984ff.jpg' },
+  { name: 'Tanqueray Rangpur', path: '/assets/aistudio/IMG-20261207-WA0018_2f03b037.jpg' },
+  { name: 'Belaire Rosé', path: '/assets/aistudio/IMG-20261207-WA0014_1677310b.jpg' },
+  { name: 'Don Julio 1942', path: '/assets/aistudio/IMG-20261207-WA0010_2c99538d.jpg' },
+  { name: "Hendrick's Gin", path: '/assets/aistudio/IMG-20261207-WA0007_c8ba4710.jpg' },
 ];
 
 export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({

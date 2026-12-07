@@ -8,7 +8,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 125,
     volume: '750ml',
     abv: '40%',
-    image: '/public/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg',
+    image: '/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg',
     description: 'Warm, spicy single malt matured in European oak sherry casks and new oak casks, finished in our unique Solera vat.',
     tastingNotes: ['Honey', 'Vanilla', 'Dark Chocolate', 'Rich Spice'],
     stock: 14,
