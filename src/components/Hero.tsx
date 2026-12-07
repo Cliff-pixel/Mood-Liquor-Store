@@ -93,7 +93,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenOwnerStudio }) => {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
                     <img
-                      src="/public/assets/aistudio/IMG-20261207-WA0010_2c99538d.jpg"
+                      src="/assets/aistudio/IMG-20261207-WA0010_2c99538d.jpg"
                       alt="Don Julio 1942"
                       className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
                     />
@@ -104,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenOwnerStudio }) => {
 
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
                     <img
-                      src="/public/assets/aistudio/IMG-20261207-WA0044_7a1cc485.jpg"
+                      src="/assets/aistudio/IMG-20261207-WA0044_7a1cc485.jpg"
                       alt="Glenfiddich 18"
                       className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
                     />
@@ -116,7 +116,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenOwnerStudio }) => {
 
                 <div className="mt-3 relative aspect-[16/9] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
                   <img
-                    src="/public/assets/aistudio/IMG-20261207-WA0030_03de36b8.jpg"
+                    src="/assets/aistudio/IMG-20261207-WA0030_03de36b8.jpg"
                     alt="Cognac Collection"
                     className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
                   />
