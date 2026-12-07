@@ -1,0 +1,6 @@
+{
+  "name": "Velvet & Cask | Boutique & Delivery",
+  "description": "Curated collection of classy drinks, premium whiskies, champagnes, and spirits with instant delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
