@@ -82,7 +82,11 @@ export default function App() {
     const unsubscribeProducts = onSnapshot(productsCollection, (snapshot) => {
       const items: Product[] = [];
       snapshot.forEach((docSnap) => {
-        items.push(docSnap.data() as Product);
+        const data = docSnap.data() as Product;
+        if (data.image) {
+          data.image = data.image.replace(/^\/public\/assets\//, '/assets/').replace(/^public\/assets\//, '/assets/');
+        }
+        items.push(data);
       });
       if (items.length > 0) {
         setProducts(items);
