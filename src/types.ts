@@ -1,7 +1,18 @@
 export interface Product {
   id: string;
   name: string;
-  category: 'Whisky' | 'Champagne' | 'Cognac' | 'Tequila' | 'Gin' | 'Wine';
+  category: 
+    | 'Whisky' 
+    | 'Vodka' 
+    | 'Gin' 
+    | 'Rum' 
+    | 'Tequila' 
+    | 'Wines' 
+    | 'Champagne' 
+    | 'Beer and Cider' 
+    | 'Spirits and Liqueurs' 
+    | 'Mixers and Soft Drinks'
+    | 'Cognac';
   price: number;
   volume: string;
   abv: string;

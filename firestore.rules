@@ -27,21 +27,24 @@ service cloud.firestore {
              data.status is string;
     }
 
+    // Allow connection test
+    match /test/connection {
+      allow read: if true;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
 
     match /products/{productId} {
       allow read: if true;
-      allow create: if isValidId(productId) && isValidProduct(request.resource.data);
-      allow update: if isValidId(productId) && isValidProduct(request.resource.data);
+      allow create, update: if isValidId(productId) && isValidProduct(request.resource.data);
       allow delete: if isValidId(productId);
     }
 
     match /orders/{orderId} {
       allow read: if true;
-      allow create: if isValidId(orderId) && isValidOrder(request.resource.data);
-      allow update: if isValidId(orderId) && isValidOrder(request.resource.data);
+      allow create, update: if isValidId(orderId) && isValidOrder(request.resource.data);
       allow delete: if isValidId(orderId);
     }
   }

@@ -1,6 +1,6 @@
 {
-  "name": "Velvet & Cask | Boutique & Delivery",
-  "description": "Curated collection of classy drinks, premium whiskies, champagnes, and spirits with instant delivery.",
+  "name": "24 Online Liquor Store | Your Drinks. Your Space. Your Vibe.",
+  "description": "Premium liquor shopping, home delivery, and stylish social experiences. Your Drinks. Your Space. Your Vibe.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

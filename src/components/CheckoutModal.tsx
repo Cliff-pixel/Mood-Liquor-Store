@@ -35,7 +35,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'COD' | 'MobileMoney' | 'Card'>('COD');
+  const [paymentMethod, setPaymentMethod] = useState<'COD' | 'MobileMoney' | 'Card'>('MobileMoney');
   const [isSuccess, setIsSuccess] = useState(false);
 
   if (!isOpen) return null;
@@ -81,7 +81,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <div className="space-y-2">
             <h2 className="text-2xl font-extrabold text-white">Order Confirmed!</h2>
             <p className="text-xs text-neutral-300 leading-relaxed">
-              Your classy drinks have been securely registered. Our delivery courier is preparing your package for express dispatch.
+              Your order has been registered at 24 Online Liquor Store. Our delivery driver is dispatching your drinks now.
             </p>
           </div>
 
@@ -90,7 +90,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               setIsSuccess(false);
               onClose();
             }}
-            className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-xl text-xs shadow-lg transition-all"
+            className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-xl text-xs shadow-lg transition-all"
           >
             Return to Store
           </button>
@@ -137,13 +137,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 mb-1">Phone Number (for SMS tracking) *</label>
+                <label className="block text-xs font-semibold text-neutral-300 mb-1">Phone Number (M-Pesa / SMS) *</label>
                 <div className="relative">
                   <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
                   <input
                     type="tel"
                     required
-                    placeholder="+1 (555) 019-2834"
+                    placeholder="+254 712 345 678"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-neutral-950 border border-neutral-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
@@ -185,35 +185,35 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <div className="grid grid-cols-3 gap-3">
               <button
                 type="button"
-                onClick={() => setPaymentMethod('COD')}
-                className={`p-3 rounded-xl border text-left text-xs font-semibold transition-all ${
-                  paymentMethod === 'COD' ? 'bg-amber-500/10 border-amber-500 text-amber-300' : 'bg-neutral-950 border-neutral-800 text-neutral-400'
+                onClick={() => setPaymentMethod('MobileMoney')}
+                className={`p-3.5 rounded-2xl border text-left text-xs font-semibold transition-all ${
+                  paymentMethod === 'MobileMoney' ? 'bg-amber-500/10 border-amber-500 text-amber-300 ring-1 ring-amber-500/30' : 'bg-neutral-950 border-neutral-800 text-neutral-400'
                 }`}
               >
-                <div>Cash on Delivery</div>
-                <div className="text-[10px] text-neutral-500 mt-1">Pay courier upon receipt</div>
+                <div className="font-bold text-white">M-Pesa / Mobile</div>
+                <div className="text-[10px] text-amber-400 mt-1">Instant STK Push</div>
               </button>
 
               <button
                 type="button"
-                onClick={() => setPaymentMethod('MobileMoney')}
-                className={`p-3 rounded-xl border text-left text-xs font-semibold transition-all ${
-                  paymentMethod === 'MobileMoney' ? 'bg-amber-500/10 border-amber-500 text-amber-300' : 'bg-neutral-950 border-neutral-800 text-neutral-400'
+                onClick={() => setPaymentMethod('COD')}
+                className={`p-3.5 rounded-2xl border text-left text-xs font-semibold transition-all ${
+                  paymentMethod === 'COD' ? 'bg-amber-500/10 border-amber-500 text-amber-300 ring-1 ring-amber-500/30' : 'bg-neutral-950 border-neutral-800 text-neutral-400'
                 }`}
               >
-                <div>Mobile Money</div>
-                <div className="text-[10px] text-neutral-500 mt-1">Instant mobile wallet</div>
+                <div className="font-bold text-white">Cash on Delivery</div>
+                <div className="text-[10px] text-neutral-500 mt-1">Pay courier on arrival</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setPaymentMethod('Card')}
-                className={`p-3 rounded-xl border text-left text-xs font-semibold transition-all ${
-                  paymentMethod === 'Card' ? 'bg-amber-500/10 border-amber-500 text-amber-300' : 'bg-neutral-950 border-neutral-800 text-neutral-800'
+                className={`p-3.5 rounded-2xl border text-left text-xs font-semibold transition-all ${
+                  paymentMethod === 'Card' ? 'bg-amber-500/10 border-amber-500 text-amber-300 ring-1 ring-amber-500/30' : 'bg-neutral-950 border-neutral-800 text-neutral-400'
                 }`}
               >
-                <div>Credit / Debit</div>
-                <div className="text-[10px] text-neutral-500 mt-1">Secure card payment</div>
+                <div className="font-bold text-white">Credit Card</div>
+                <div className="text-[10px] text-neutral-500 mt-1">Secure online gateway</div>
               </button>
             </div>
           </div>
@@ -236,7 +236,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-xl shadow-lg transition-all text-xs flex items-center justify-center gap-2"
+            className="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-2xl shadow-xl transition-all text-xs flex items-center justify-center gap-2"
           >
             <span>Confirm & Dispatch Order · {symbol}{totalAmount.toLocaleString()}</span>
           </button>
