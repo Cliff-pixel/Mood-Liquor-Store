@@ -1,12 +1,11 @@
 import React from 'react';
-import { ShoppingBag, ClipboardList, PlusCircle, MessageCircle, Home, Grid } from 'lucide-react';
+import { ShoppingBag, ClipboardList, MessageCircle, Home, Grid } from 'lucide-react';
 import { CartItem, Currency } from '../types';
 
 interface NavbarProps {
   cart: CartItem[];
   onOpenCart: () => void;
   onOpenOrders: () => void;
-  onOpenOwnerStudio: () => void;
   currency: Currency;
   setCurrency: (c: Currency) => void;
   searchQuery: string;
@@ -19,7 +18,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   cart,
   onOpenCart,
   onOpenOrders,
-  onOpenOwnerStudio,
   currency,
   setCurrency,
   searchQuery,
@@ -102,15 +100,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>WhatsApp</span>
             </a>
 
-            {/* Owner Studio button */}
-            <button
-              onClick={onOpenOwnerStudio}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-amber-300 bg-neutral-900 border border-amber-500/30 rounded-xl hover:bg-neutral-800 transition-all shadow-sm"
-            >
-              <PlusCircle className="w-4 h-4 text-amber-400" />
-              <span>Studio</span>
-            </button>
-
             {/* Orders Tracker */}
             <button
               onClick={onOpenOrders}
@@ -164,13 +153,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <ClipboardList className="w-4 h-4" />
           <span>Orders</span>
-        </button>
-        <button
-          onClick={onOpenOwnerStudio}
-          className="flex flex-col items-center gap-1 text-neutral-400 hover:text-amber-400"
-        >
-          <PlusCircle className="w-4 h-4" />
-          <span>Studio</span>
         </button>
       </div>
     </>

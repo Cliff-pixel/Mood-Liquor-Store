@@ -55,7 +55,7 @@ export default function App() {
     return [];
   });
 
-  const [currency, setCurrency] = useState<Currency>('USD');
+  const [currency, setCurrency] = useState<Currency>('KES');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeTab, setActiveTab] = useState<string>('catalog');
 
@@ -208,7 +208,6 @@ export default function App() {
         cart={cart}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenOrders={() => setIsOrdersOpen(true)}
-        onOpenOwnerStudio={() => setIsOwnerStudioOpen(true)}
         currency={currency}
         setCurrency={setCurrency}
         searchQuery={searchQuery}
@@ -241,7 +240,7 @@ export default function App() {
         </div>
       </main>
 
-      <Footer />
+      <Footer onOpenOwnerStudio={() => setIsOwnerStudioOpen(true)} />
 
       {/* Modals & Drawers */}
       <ProductDetailModal

@@ -17,14 +17,15 @@ service cloud.firestore {
     }
 
     function isValidOrder(data) {
-      return data.keys().hasAll(['id', 'customerName', 'phone', 'address', 'totalAmount', 'status']) &&
-             data.keys().hasOnly(['id', 'customerName', 'phone', 'address', 'notes', 'totalAmount', 'paymentMethod', 'status', 'createdAt']) &&
+      return data.keys().hasAll(['id', 'customerName', 'phone', 'address', 'totalAmount', 'status', 'items']) &&
+             data.keys().hasOnly(['id', 'customerName', 'phone', 'address', 'notes', 'totalAmount', 'paymentMethod', 'status', 'createdAt', 'items']) &&
              data.id is string && data.id.size() <= 128 &&
              data.customerName is string && data.customerName.size() <= 100 &&
              data.phone is string && data.phone.size() <= 50 &&
              data.address is string && data.address.size() <= 300 &&
              data.totalAmount is number && data.totalAmount >= 0 &&
-             data.status is string;
+             data.status is string &&
+             data.items is list;
     }
 
     // Allow connection test

@@ -17,10 +17,10 @@ const currencySymbols: Record<Currency, string> = {
 };
 
 const currencyRates: Record<Currency, number> = {
-  USD: 1,
-  EUR: 0.95,
-  GBP: 0.8,
-  KES: 130,
+  USD: 1 / 130,
+  EUR: 0.95 / 130,
+  GBP: 0.8 / 130,
+  KES: 1,
 };
 
 export const OrdersTrackerModal: React.FC<OrdersTrackerModalProps> = ({

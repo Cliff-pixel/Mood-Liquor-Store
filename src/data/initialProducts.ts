@@ -5,7 +5,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-1',
     name: 'Glenfiddich 15 Year Old Solera',
     category: 'Whisky',
-    price: 125,
+    price: 13500, // 13,500 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg',
@@ -19,7 +19,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-2',
     name: 'Glenfiddich 18 Year Old Small Batch',
     category: 'Whisky',
-    price: 185,
+    price: 18500, // 18,500 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0044_7a1cc485.jpg',
@@ -33,7 +33,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-3',
     name: 'The Glenlivet 15 Year Old French Oak Reserve',
     category: 'Whisky',
-    price: 140,
+    price: 13000, // 13,000 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0021_5e5f6c6e.jpg',
@@ -45,9 +45,9 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-4',
-    name: 'Jack Daniel’s Tennessee Honey Liqueur',
+    name: 'Jack Daniel’s Tennessee Honey',
     category: 'Spirits and Liqueurs',
-    price: 55,
+    price: 5500, // 5,500 KES
     volume: '750ml',
     abv: '35%',
     image: '/assets/aistudio/IMG-20261207-WA0022_f1b352ce.jpg',
@@ -61,20 +61,21 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-5',
     name: 'Jack Daniel’s Tennessee Fire',
     category: 'Spirits and Liqueurs',
-    price: 55,
+    price: 5500, // 5,500 KES
     volume: '750ml',
     abv: '35%',
     image: '/assets/aistudio/IMG-20261207-WA0025_a861cb2b.jpg',
     description: 'Fiery cinnamon liqueur blended with smooth Jack Daniel’s Tennessee Whiskey for a warm, spicy kick.',
     tastingNotes: ['Red Cinnamon', 'Warm Spice', 'Caramel', 'Charred Oak'],
     stock: 20,
+    isFeatured: true,
     createdAt: Date.now() - 800000,
   },
   {
     id: 'prod-6',
     name: 'Jim Beam Kentucky Straight Bourbon',
     category: 'Whisky',
-    price: 50,
+    price: 4800, // 4,800 KES
     volume: '700ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0024_6e4c67fc.jpg',
@@ -88,7 +89,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-7',
     name: 'John Barr Reserve Blended Scotch',
     category: 'Whisky',
-    price: 65,
+    price: 4500, // 4,500 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0036_1562dafd.jpg',
@@ -101,7 +102,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-8',
     name: "Grant's Family Reserve Blended Scotch",
     category: 'Whisky',
-    price: 48,
+    price: 3800, // 3,800 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0029_31f89ddd.jpg',
@@ -112,9 +113,9 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-9',
-    name: 'Don Julio Reposado & Añejo Tequila Range',
+    name: 'Don Julio Reposado Tequila',
     category: 'Tequila',
-    price: 155,
+    price: 12500, // 12,500 KES
     volume: '750ml',
     abv: '38%',
     image: '/assets/aistudio/IMG-20261207-WA0019_a0722f5c.jpg',
@@ -128,7 +129,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-10',
     name: 'Don Julio Añejo Tequila',
     category: 'Tequila',
-    price: 175,
+    price: 9200, // 9,200 KES
     volume: '750ml',
     abv: '38%',
     image: '/assets/aistudio/IMG-20261207-WA0040_f79c6dc8.jpg',
@@ -142,7 +143,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-11',
     name: 'Ketel One Handcrafted Vodka',
     category: 'Vodka',
-    price: 60,
+    price: 5500, // 5,500 KES
     volume: '1000ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0028_e32abd66.jpg',
@@ -155,7 +156,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-12',
     name: 'Smirnoff No. 21 Vodka',
     category: 'Vodka',
-    price: 42,
+    price: 3500, // 3,500 KES
     volume: '750ml',
     abv: '37.5%',
     image: '/assets/aistudio/IMG-20261207-WA0032_b849b956.jpg',
@@ -168,7 +169,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-13',
     name: 'Tanqueray Rangpur Distilled Gin',
     category: 'Gin',
-    price: 58,
+    price: 5200, // 5,200 KES
     volume: '750ml',
     abv: '41.3%',
     image: '/assets/aistudio/IMG-20261207-WA0018_2f03b037.jpg',
@@ -181,7 +182,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-14',
     name: 'Moët & Chandon Nectar Impérial Champagne',
     category: 'Champagne',
-    price: 130,
+    price: 11500, // 11,500 KES
     volume: '750ml',
     abv: '12%',
     image: '/assets/aistudio/IMG-20261207-WA0035_1fecd683.jpg',
@@ -195,7 +196,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-15',
     name: 'Belaire Rare Rosé Sparkling',
     category: 'Champagne',
-    price: 88,
+    price: 7500, // 7,500 KES
     volume: '750ml',
     abv: '12.5%',
     image: '/assets/aistudio/IMG-20261207-WA0014_1677310b.jpg',

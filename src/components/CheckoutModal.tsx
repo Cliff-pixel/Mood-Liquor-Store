@@ -18,10 +18,10 @@ const currencySymbols: Record<Currency, string> = {
 };
 
 const currencyRates: Record<Currency, number> = {
-  USD: 1,
-  EUR: 0.95,
-  GBP: 0.8,
-  KES: 130,
+  USD: 1 / 130,
+  EUR: 0.95 / 130,
+  GBP: 0.8 / 130,
+  KES: 1,
 };
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -216,6 +216,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="text-[10px] text-neutral-500 mt-1">Secure online gateway</div>
               </button>
             </div>
+
+            {paymentMethod === 'MobileMoney' && (
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 space-y-1">
+                <div className="font-bold">M-Pesa Payment Number: <span className="text-white font-mono text-sm">0141 436493</span></div>
+                <div className="text-[11px] text-neutral-300">Send total amount to this number via M-Pesa, then click Confirm & Dispatch.</div>
+              </div>
+            )}
           </div>
 
           {/* Order Summary Box */}
