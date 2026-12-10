@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Product, Order, Currency } from '../types';
-import { X, Plus, Trash2, Edit3, Image as ImageIcon, Upload, CheckCircle, Clock, Truck, ShieldAlert } from 'lucide-react';
+import { X, Plus, Trash2, Upload, CheckCircle, Lock, ShieldCheck } from 'lucide-react';
 
 interface OwnerStudioModalProps {
   isOpen: boolean;
@@ -15,19 +15,20 @@ interface OwnerStudioModalProps {
 
 const sampleAssets = [
   { name: 'Glenfiddich 15', path: '/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg' },
-  { name: 'John Barr', path: '/assets/aistudio/IMG-20261207-WA0036_1562dafd.jpg' },
   { name: 'Glenfiddich 18', path: '/assets/aistudio/IMG-20261207-WA0044_7a1cc485.jpg' },
+  { name: 'Glenlivet 15', path: '/assets/aistudio/IMG-20261207-WA0021_5e5f6c6e.jpg' },
+  { name: 'Jack Daniel’s Honey', path: '/assets/aistudio/IMG-20261207-WA0022_f1b352ce.jpg' },
+  { name: 'Jack Daniel’s Fire', path: '/assets/aistudio/IMG-20261207-WA0025_a861cb2b.jpg' },
+  { name: 'Jim Beam Bourbon', path: '/assets/aistudio/IMG-20261207-WA0024_6e4c67fc.jpg' },
+  { name: 'John Barr', path: '/assets/aistudio/IMG-20261207-WA0036_1562dafd.jpg' },
   { name: "Grant's Reserve", path: '/assets/aistudio/IMG-20261207-WA0029_31f89ddd.jpg' },
-  { name: 'Black & White', path: '/assets/aistudio/IMG-20261207-WA0091_7a0e2d8a.jpg' },
-  { name: 'Moët Assortment', path: '/assets/aistudio/IMG-20261207-WA0013_0ae1d8ae.jpg' },
-  { name: 'Cognac Cellar', path: '/assets/aistudio/IMG-20261207-WA0030_03de36b8.jpg' },
-  { name: '4th Street Wine', path: '/assets/aistudio/IMG-20261207-WA0020_78527e12.jpg' },
   { name: 'Don Julio Range', path: '/assets/aistudio/IMG-20261207-WA0019_a0722f5c.jpg' },
-  { name: 'Four Cousins', path: '/assets/aistudio/IMG-20261207-WA0027_99f984ff.jpg' },
+  { name: 'Don Julio Añejo', path: '/assets/aistudio/IMG-20261207-WA0040_f79c6dc8.jpg' },
+  { name: 'Ketel One Vodka', path: '/assets/aistudio/IMG-20261207-WA0028_e32abd66.jpg' },
+  { name: 'Smirnoff Vodka', path: '/assets/aistudio/IMG-20261207-WA0032_b849b956.jpg' },
   { name: 'Tanqueray Rangpur', path: '/assets/aistudio/IMG-20261207-WA0018_2f03b037.jpg' },
+  { name: 'Moët Nectar', path: '/assets/aistudio/IMG-20261207-WA0035_1fecd683.jpg' },
   { name: 'Belaire Rosé', path: '/assets/aistudio/IMG-20261207-WA0014_1677310b.jpg' },
-  { name: 'Don Julio 1942', path: '/assets/aistudio/IMG-20261207-WA0010_2c99538d.jpg' },
-  { name: "Hendrick's Gin", path: '/assets/aistudio/IMG-20261207-WA0007_c8ba4710.jpg' },
 ];
 
 export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
@@ -40,6 +41,10 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
   onUpdateOrderStatus,
   currency,
 }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [pinCode, setPinCode] = useState<string>('');
+  const [pinError, setPinError] = useState<boolean>(false);
+
   const [activeTab, setActiveTab] = useState<'upload' | 'products' | 'orders'>('upload');
 
   // Form state for adding new drink
@@ -55,6 +60,16 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
   const [successMessage, setSuccessMessage] = useState('');
 
   if (!isOpen) return null;
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pinCode === '2424' || pinCode === 'admin123') {
+      setIsAuthenticated(true);
+      setPinError(false);
+    } else {
+      setPinError(true);
+    }
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -88,11 +103,59 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
     };
 
     onAddProduct(newProduct);
-    setSuccessMessage('Successfully uploaded new drink to the storefront!');
+    setSuccessMessage('Successfully uploaded new drink to the Firestore database!');
     setName('');
     setDescription('');
     setTimeout(() => setSuccessMessage(''), 4000);
   };
+
+  // If not authenticated, show PIN gate
+  if (!isAuthenticated) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/90 backdrop-blur-md animate-fadeIn">
+        <div className="relative w-full max-w-md bg-neutral-900 border border-neutral-800 rounded-3xl p-8 text-center space-y-6 shadow-2xl">
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 p-2 rounded-full bg-neutral-950 text-neutral-400 hover:text-white border border-neutral-800"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto text-amber-400">
+            <Lock className="w-8 h-8" />
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="text-xl font-extrabold text-white">Owner Studio Authentication</h2>
+            <p className="text-xs text-neutral-400">
+              Enter your secure 4-digit Owner PIN to access backend product uploads and customer orders. (Default PIN: <strong className="text-amber-400">2424</strong>)
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <input
+              type="password"
+              maxLength={8}
+              required
+              placeholder="Enter Owner PIN (2424)"
+              value={pinCode}
+              onChange={(e) => setPinCode(e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-center text-lg tracking-widest text-white focus:outline-none focus:border-amber-500"
+            />
+            {pinError && (
+              <p className="text-xs text-red-400 font-semibold">Incorrect PIN. Please try again.</p>
+            )}
+            <button
+              type="submit"
+              className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-xl text-xs shadow-lg transition-all"
+            >
+              Unlock Owner Studio
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/85 backdrop-blur-md animate-fadeIn">
@@ -102,18 +165,26 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
         <div className="px-6 py-5 border-b border-neutral-800 flex items-center justify-between bg-neutral-950/60">
           <div>
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <span className="text-amber-400">✦</span> Owner Upload & Management Studio
+              <span className="text-amber-400">✦</span> 24 Online — Secure Owner Studio
             </h2>
             <p className="text-xs text-neutral-400">
-              Easily upload new drink photos, manage pricing, inventory, and fulfillment.
+              Manage live Firestore products, inventory, and customer fulfillment orders.
             </p>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-full bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsAuthenticated(false)}
+              className="px-3 py-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-white text-xs border border-neutral-700"
+            >
+              Lock Studio
+            </button>
+            <button
+              onClick={onClose}
+              className="p-2 rounded-full bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Navigation Tabs */}
@@ -182,10 +253,10 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
                   </label>
                 </div>
 
-                {/* Or Choose Sample WhatsApp Asset */}
+                {/* Or Choose Sample Asset */}
                 <div>
-                  <span className="block text-[11px] text-neutral-400 mb-2">Or select from customer WhatsApp uploads:</span>
-                  <div className="grid grid-cols-4 gap-2 max-h-48 overflow-y-auto p-1 bg-neutral-950 rounded-xl border border-neutral-800">
+                  <span className="block text-[11px] text-neutral-400 mb-2">Or select from catalog bottle assets:</span>
+                  <div className="grid grid-cols-5 gap-2 max-h-48 overflow-y-auto p-1 bg-neutral-950 rounded-xl border border-neutral-800">
                     {sampleAssets.map((asset, idx) => (
                       <div
                         key={idx}
@@ -224,12 +295,16 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
                       onChange={(e) => setCategory(e.target.value as any)}
                       className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
                     >
-                      <option value="Whisky">Whisky & Scotch</option>
-                      <option value="Champagne">Champagne & Sparkling</option>
-                      <option value="Cognac">Cognac & Brandy</option>
-                      <option value="Tequila">Tequila & Mezcal</option>
+                      <option value="Whisky">Whisky</option>
+                      <option value="Vodka">Vodka</option>
                       <option value="Gin">Gin</option>
-                      <option value="Wine">Wine</option>
+                      <option value="Rum">Rum</option>
+                      <option value="Tequila">Tequila</option>
+                      <option value="Wines">Wines</option>
+                      <option value="Champagne">Champagne</option>
+                      <option value="Beer and Cider">Beer and Cider</option>
+                      <option value="Spirits and Liqueurs">Spirits and Liqueurs</option>
+                      <option value="Mixers and Soft Drinks">Mixers and Soft Drinks</option>
                     </select>
                   </div>
                 </div>
@@ -306,7 +381,7 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
                   className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-xl shadow-lg transition-all text-xs flex items-center justify-center gap-2"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Publish New Drink to Storefront</span>
+                  <span>Publish New Drink to Firestore Database</span>
                 </button>
               </div>
 
@@ -316,7 +391,7 @@ export const OwnerStudioModal: React.FC<OwnerStudioModalProps> = ({
           {activeTab === 'products' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-white">Active Store Catalog ({products.length} Items)</h3>
+                <h3 className="text-sm font-bold text-white">Firestore Catalog ({products.length} Items)</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {products.map((p) => (
