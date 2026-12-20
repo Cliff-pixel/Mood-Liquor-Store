@@ -1,6 +1,6 @@
 import React from 'react';
 import { CartItem, Currency } from '../types';
-import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
+import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, Wine } from 'lucide-react';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -78,12 +78,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 const itemPrice = Math.round(item.product.price * rate);
                 return (
                   <div key={item.product.id} className="flex gap-4 p-3.5 rounded-2xl bg-neutral-950 border border-neutral-800">
-                    <img
-                      src={item.product.image}
-                      alt={item.product.name}
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 object-cover rounded-xl bg-neutral-900 shrink-0"
-                    />
+                    {item.product.image?.trim() ? (
+                      <img
+                        src={item.product.image.trim()}
+                        alt={item.product.name}
+                        referrerPolicy="no-referrer"
+                        className="w-16 h-16 object-cover rounded-xl bg-neutral-900 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-16 h-16 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0">
+                        <Wine className="w-6 h-6 text-amber-500/40" />
+                      </div>
+                    )}
                     <div className="flex-1 flex flex-col justify-between">
                       <div className="flex items-start justify-between gap-2">
                         <div>

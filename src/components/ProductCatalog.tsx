@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, Currency } from '../types';
+import { ProductGroup, groupProducts } from '../utils/productGroups';
 import { ProductCard } from './ProductCard';
-import { Search, Sparkles, Wine, GlassWater, Flame, Compass } from 'lucide-react';
+import { Search, Wine, Compass } from 'lucide-react';
 
 interface ProductCatalogProps {
   products: Product[];
   currency: Currency;
   onAddToCart: (product: Product) => void;
-  onSelectProduct: (product: Product) => void;
+  onSelectGroup: (group: ProductGroup, selectedVariantId?: string) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
   activeTab: string;
@@ -16,6 +17,7 @@ interface ProductCatalogProps {
 const categories = [
   'All',
   'Whisky',
+  'Cognac',
   'Vodka',
   'Gin',
   'Rum',
@@ -31,7 +33,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   products,
   currency,
   onAddToCart,
-  onSelectProduct,
+  onSelectGroup,
   searchQuery,
   setSearchQuery,
   activeTab,
@@ -39,16 +41,23 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high' | 'name'>('featured');
 
-  const filteredProducts = products.filter((p) => {
-    const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
-    const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          p.tastingNotes.some(n => n.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesTab = activeTab === 'featured' ? p.isFeatured : true;
+  const productGroups = useMemo(() => groupProducts(products), [products]);
+
+  const filteredGroups = productGroups.filter((g) => {
+    const matchesCategory = selectedCategory === 'All' || g.category === selectedCategory;
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = !q ||
+                          g.name.toLowerCase().includes(q) ||
+                          g.description.toLowerCase().includes(q) ||
+                          g.tastingNotes.some(n => n.toLowerCase().includes(q)) ||
+                          g.variants.some(v => v.name.toLowerCase().includes(q) || v.volume.toLowerCase().includes(q));
+    const matchesTab = activeTab === 'featured' ? g.isFeatured : true;
     return matchesCategory && matchesSearch && matchesTab;
   }).sort((a, b) => {
-    if (sortBy === 'price-low') return a.price - b.price;
-    if (sortBy === 'price-high') return b.price - a.price;
+    const aMin = Math.min(...a.variants.map((v) => v.price));
+    const bMin = Math.min(...b.variants.map((v) => v.price));
+    if (sortBy === 'price-low') return aMin - bMin;
+    if (sortBy === 'price-high') return bMin - aMin;
     if (sortBy === 'name') return a.name.localeCompare(b.name);
     return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
   });
@@ -104,7 +113,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                 {activeTab === 'featured' ? 'Featured Rarities' : selectedCategory === 'All' ? 'All Available Drinks' : `${selectedCategory} Collection`}
               </h2>
               <p className="text-sm text-neutral-400 mt-1">
-                Showing {filteredProducts.length} exquisite bottles ready for fast delivery.
+                Showing {filteredGroups.length} drinks ready for fast delivery.
               </p>
             </div>
 
@@ -153,15 +162,15 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           </div>
 
           {/* Product Grid */}
-          {filteredProducts.length > 0 ? (
+          {filteredGroups.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredProducts.map((product) => (
+              {filteredGroups.map((group) => (
                 <ProductCard
-                  key={product.id}
-                  product={product}
+                  key={group.key}
+                  group={group}
                   currency={currency}
                   onAddToCart={onAddToCart}
-                  onSelectProduct={onSelectProduct}
+                  onSelectGroup={onSelectGroup}
                 />
               ))}
             </div>

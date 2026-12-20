@@ -18,13 +18,13 @@ export const AgeVerificationModal: React.FC<AgeVerificationModalProps> = ({ onVe
         <div className="space-y-2">
           <h2 className="text-2xl font-extrabold text-white tracking-tight">Age Verification Required</h2>
           <p className="text-xs text-neutral-400 leading-relaxed">
-            Welcome to Velvet & Cask. You must be of legal drinking age (21+) in your jurisdiction to enter our boutique storefront.
+            Welcome to 24 Online Liquor Store. You must be of legal drinking age (21+) in your jurisdiction to enter our liquor store.
           </p>
         </div>
 
         {error && (
           <p className="text-xs text-red-400 font-semibold">
-            You must be at least 21 years of age to access this boutique.
+            You must be at least 21 years of age to access this liquor store.
           </p>
         )}
 
@@ -33,7 +33,7 @@ export const AgeVerificationModal: React.FC<AgeVerificationModalProps> = ({ onVe
             onClick={onVerified}
             className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold rounded-xl text-xs shadow-lg transition-all"
           >
-            I am 21 Years or Older — Enter Boutique
+            I am 21 Years or Older — Enter Store
           </button>
           
           <button
@@ -46,7 +46,7 @@ export const AgeVerificationModal: React.FC<AgeVerificationModalProps> = ({ onVe
 
         <div className="flex items-center justify-center gap-2 text-[11px] text-neutral-500 pt-2">
           <ShieldCheck className="w-3.5 h-3.5 text-amber-500/70" />
-          <span>Please enjoy our artisanal spirits responsibly.</span>
+          <span>Please drink responsibly.</span>
         </div>
 
       </div>
