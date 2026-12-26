@@ -5,8 +5,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-1',
     name: 'Glenfiddich 15 Year Old Solera',
     category: 'Whisky',
-    price: 13500, // 13,500 KES
-    volume: '750ml',
+    price: 8000, // 8,000 KES (catalogue: 700ml)
+    volume: '700ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0015_51a055b1.jpg',
     description: 'Warm, spicy single malt matured in European oak sherry casks and new oak casks, finished in our unique Solera vat.',
@@ -19,7 +19,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-2',
     name: 'Glenfiddich 18 Year Old Small Batch',
     category: 'Whisky',
-    price: 18500, // 18,500 KES
+    price: 12500, // 12,500 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0025_a861cb2b.jpg',
@@ -33,7 +33,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-3',
     name: 'The Glenlivet 15 Year Old French Oak Reserve',
     category: 'Whisky',
-    price: 13000, // 13,000 KES
+    price: 8500, // 8,500 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0026_1340a747.jpg',
@@ -47,8 +47,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-4',
     name: 'Jack Daniel’s Tennessee Honey',
     category: 'Spirits and Liqueurs',
-    price: 5500, // 5,500 KES
-    volume: '750ml',
+    price: 3200, // 3,200 KES (catalogue: 700ml)
+    volume: '700ml',
     abv: '35%',
     image: '/assets/aistudio/IMG-20261207-WA0021_5e5f6c6e.jpg',
     description: 'Flavored with rich honey and natural honey liqueur blended with classic Old No. 7 Tennessee Whiskey.',
@@ -61,7 +61,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-5',
     name: 'Jack Daniel’s Tennessee Fire',
     category: 'Spirits and Liqueurs',
-    price: 5500, // 5,500 KES
+    price: 3300, // 3,300 KES
     volume: '750ml',
     abv: '35%',
     image: '/assets/aistudio/IMG-20261207-WA0028_e32abd66.jpg',
@@ -75,7 +75,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-6',
     name: 'Jim Beam Kentucky Straight Bourbon',
     category: 'Whisky',
-    price: 4800, // 4,800 KES
+    price: 2000, // 2,000 KES
     volume: '700ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0024_6e4c67fc.jpg',
@@ -102,7 +102,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-8',
     name: "Grant's Family Reserve Blended Scotch",
     category: 'Whisky',
-    price: 3800, // 3,800 KES
+    price: 1600, // 1,600 KES
     volume: '750ml',
     abv: '40%',
     image: '/assets/aistudio/IMG-20261207-WA0029_31f89ddd.jpg',
@@ -156,7 +156,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-12',
     name: 'Smirnoff No. 21 Vodka',
     category: 'Vodka',
-    price: 3500, // 3,500 KES
+    price: 1300, // 1,300 KES
     volume: '750ml',
     abv: '37.5%',
     image: '/assets/aistudio/IMG-20261207-WA0040_f79c6dc8.jpg',
