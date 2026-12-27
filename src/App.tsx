@@ -6,14 +6,13 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProductCatalog } from './components/ProductCatalog';
 import { ProductDetailModal } from './components/ProductDetailModal';
-import { OwnerStudioModal } from './components/OwnerStudioModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { OrdersTrackerModal } from './components/OrdersTrackerModal';
 import { AgeVerificationModal } from './components/AgeVerificationModal';
 import { Footer } from './components/Footer';
 import { db } from './firebase';
-import { collection, doc, getDocs, setDoc, deleteDoc, updateDoc, writeBatch } from 'firebase/firestore/lite';
+import { collection, doc, getDocs, setDoc, writeBatch } from 'firebase/firestore/lite';
 
 enum OperationType {
   CREATE = 'create',
@@ -66,7 +65,6 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState<boolean>(false);
   const [isOrdersOpen, setIsOrdersOpen] = useState<boolean>(false);
-  const [isOwnerStudioOpen, setIsOwnerStudioOpen] = useState<boolean>(false);
 
   const hasSyncedCatalogRef = useRef(false);
 
@@ -168,16 +166,15 @@ export default function App() {
     loadOrders();
   }, [loadProducts, loadOrders]);
 
-  // Refresh orders & products periodically while Order Tracker or Owner Studio is open
+  // Refresh orders periodically while Order Tracker is open
   useEffect(() => {
-    if (!isOrdersOpen && !isOwnerStudioOpen) return;
+    if (!isOrdersOpen) return;
     loadOrders();
-    if (isOwnerStudioOpen) loadProducts();
     const timer = window.setInterval(() => {
       loadOrders();
     }, 15000);
     return () => window.clearInterval(timer);
-  }, [isOrdersOpen, isOwnerStudioOpen, loadOrders, loadProducts]);
+  }, [isOrdersOpen, loadOrders]);
 
   useEffect(() => {
     localStorage.setItem('velvet_cart', JSON.stringify(cart));
@@ -221,32 +218,6 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
-  const handleAddProduct = async (newProduct: Product) => {
-    try {
-      await setDoc(doc(db, 'products', newProduct.id), newProduct);
-      setProducts((prev) => {
-        const idx = prev.findIndex((p) => p.id === newProduct.id);
-        if (idx >= 0) {
-          const next = [...prev];
-          next[idx] = newProduct;
-          return next;
-        }
-        return [newProduct, ...prev];
-      });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, `products/${newProduct.id}`);
-    }
-  };
-
-  const handleDeleteProduct = async (productId: string) => {
-    try {
-      await deleteDoc(doc(db, 'products', productId));
-      setProducts((prev) => prev.filter((p) => p.id !== productId));
-    } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `products/${productId}`);
-    }
-  };
-
   const handlePlaceOrder = async (newOrder: Order) => {
     try {
       await setDoc(doc(db, 'orders', newOrder.id), newOrder);
@@ -254,15 +225,6 @@ export default function App() {
       setCart([]);
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, `orders/${newOrder.id}`);
-    }
-  };
-
-  const handleUpdateOrderStatus = async (orderId: string, status: Order['status']) => {
-    try {
-      await updateDoc(doc(db, 'orders', orderId), { status });
-      setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
-    } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, `orders/${orderId}`);
     }
   };
 
@@ -290,7 +252,6 @@ export default function App() {
               const el = document.getElementById('catalog-section');
               el?.scrollIntoView({ behavior: 'smooth' });
             }}
-            onOpenOwnerStudio={() => setIsOwnerStudioOpen(true)}
           />
         )}
 
@@ -310,7 +271,7 @@ export default function App() {
         </div>
       </main>
 
-      <Footer onOpenOwnerStudio={() => setIsOwnerStudioOpen(true)} />
+      <Footer />
 
       {/* Modals & Drawers */}
       <ProductDetailModal
@@ -321,17 +282,6 @@ export default function App() {
           setSelectedVariantId(null);
         }}
         onAddToCart={handleAddToCart}
-        currency={currency}
-      />
-
-      <OwnerStudioModal
-        isOpen={isOwnerStudioOpen}
-        onClose={() => setIsOwnerStudioOpen(false)}
-        products={products}
-        onAddProduct={handleAddProduct}
-        onDeleteProduct={handleDeleteProduct}
-        orders={orders}
-        onUpdateOrderStatus={handleUpdateOrderStatus}
         currency={currency}
       />
 

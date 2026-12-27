@@ -1,11 +1,7 @@
 import React from 'react';
-import { Wine, ShieldCheck, Truck, Clock, MessageCircle, Lock } from 'lucide-react';
+import { Wine, ShieldCheck, Truck, Clock, MessageCircle } from 'lucide-react';
 
-interface FooterProps {
-  onOpenOwnerStudio: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenOwnerStudio }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-neutral-950 border-t border-neutral-800/80 text-neutral-400 py-16 pb-24 md:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -76,14 +72,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenOwnerStudio }) => {
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-neutral-400 transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-neutral-400 transition-colors">Terms of Service</a>
-            <button
-              onClick={onOpenOwnerStudio}
-              className="inline-flex items-center gap-1.5 text-neutral-500 hover:text-amber-400 transition-colors"
-              title="Owner Studio Access"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Owner Studio</span>
-            </button>
           </div>
         </div>
       </div>

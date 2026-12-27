@@ -1,12 +1,11 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, Truck, Clock, PlusCircle, Wine } from 'lucide-react';
+import { Sparkles, ShieldCheck, Truck, Clock, Wine } from 'lucide-react';
 
 interface HeroProps {
   onExplore: () => void;
-  onOpenOwnerStudio: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenOwnerStudio }) => {
+export const Hero: React.FC<HeroProps> = ({ onExplore }) => {
   return (
     <div className="relative overflow-hidden bg-neutral-950 border-b border-neutral-800/80">
       {/* Background ambient lighting */}
@@ -40,14 +39,6 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenOwnerStudio }) => {
               >
                 <Wine className="w-4 h-4" />
                 <span>Explore Drinks & Order Now</span>
-              </button>
-              
-              <button
-                onClick={onOpenOwnerStudio}
-                className="px-6 py-4 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 font-semibold rounded-2xl transition-all text-sm flex items-center gap-2 shadow-sm"
-              >
-                <PlusCircle className="w-4 h-4 text-amber-400" />
-                <span>Owner Studio</span>
               </button>
             </div>
 
